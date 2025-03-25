@@ -21,6 +21,65 @@ body {
 		overflow: hidden;
 		box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
 
+		.toolbar {
+			padding: 20px;
+			background: #ffffff;
+			border-bottom: 1px solid #eaeaea;
+			.head {
+				display: flex;
+				gap: 12px;
+				margin-bottom: 20px;
+				flex-wrap: wrap;
+
+				#fileName {
+					max-width: 120px;
+					padding: 8px 12px;
+					border-radius: 8px;
+					border: 1px solid #e0e0e0;
+					outline: none;
+					font-size: 14px;
+					transition: border-color 0.2s ease;
+				}
+
+				select {
+					background: #fff;
+					border: 1px solid #e0e0e0;
+					border-radius: 8px;
+					outline: none;
+					cursor: pointer;
+					padding: 8px 12px;
+					font-size: 14px;
+					transition: all 0.2s ease;
+				}
+				.color {
+					background: #fff;
+					border: 1px solid #e0e0e0;
+					border-radius: 8px;
+					outline: none;
+					cursor: pointer;
+					display: flex;
+					align-items: center;
+					grid-gap: 8px;
+					padding: 0 12px;
+					transition: all 0.2s ease;
+
+					span {
+						font-size: 14px;
+						color: #333;
+					}
+					input {
+						border: none;
+						padding: 0;
+						width: 28px;
+						height: 28px;
+						background: #fff;
+						cursor: pointer;
+						border-radius: 4px;
+					}
+				}
+			}
+		}
+
 		#content {
 			padding: 24px;
 			outline: none;
