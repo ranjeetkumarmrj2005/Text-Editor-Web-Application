@@ -1,0 +1,316 @@
+/* ========================================================================
+   Modal / Dialog / Panel Styles
+   ======================================================================== */
+
+/* ---------- Find & Replace Panel ---------- */
+.find-replace-panel {
+  position: absolute;
+  top: 0;
+  right: 20px;
+  z-index: 200;
+  min-width: 420px;
+  background: rgba(15, 15, 40, 0.97);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border-hover);
+  border-top: none;
+  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  animation: fadeInDown 0.15s ease;
+}
+
+.find-replace-header {
+  padding: var(--space-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.find-row,
+.replace-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.find-input-wrapper {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-md);
+  padding: 0 var(--space-2);
+  transition: all var(--transition-fast);
+}
+
+.find-input-wrapper:focus-within {
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 2px var(--accent-glow);
+}
+
+.find-icon {
+  color: var(--text-tertiary);
+  flex-shrink: 0;
+}
+
+.find-input {
+  flex: 1;
+  padding: var(--space-2) 0;
+  background: none;
+  border: none;
+  color: var(--text-primary);
+  font-size: var(--font-size-sm);
+  outline: none;
+}
+
+.find-input::placeholder {
+  color: var(--text-tertiary);
+}
+
+.find-controls,
+.replace-controls {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.find-option-btn {
+  width: 28px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-sm);
+  color: var(--text-tertiary);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.find-option-btn:hover {
+  background: var(--glass-bg-hover);
+  color: var(--text-primary);
+}
+
+.find-option-btn.active {
+  background: rgba(99, 102, 241, 0.2);
+  color: var(--accent-tertiary);
+}
+
+.find-count {
+  font-size: var(--font-size-xs);
+  color: var(--text-tertiary);
+  padding: 0 var(--space-2);
+  min-width: 65px;
+  text-align: center;
+}
+
+.find-nav-btn {
+  width: 24px;
+  height: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-sm);
+  color: var(--text-secondary);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.find-nav-btn:hover:not(:disabled) {
+  background: var(--glass-bg-hover);
+  color: var(--text-primary);
+}
+
+.find-nav-btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.find-close-btn {
+  width: 28px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-sm);
+  color: var(--text-tertiary);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  margin-left: var(--space-1);
+  transition: all var(--transition-fast);
+}
+
+.find-close-btn:hover {
+  background: rgba(239, 68, 68, 0.15);
+  color: var(--error);
+}
+
+.btn-sm {
+  padding: var(--space-1) var(--space-2) !important;
+  font-size: var(--font-size-xs) !important;
+  height: 28px;
+}
+
+/* ---------- Shortcuts Modal ---------- */
+.shortcuts-modal {
+  max-width: 640px;
+}
+
+.shortcuts-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.shortcut-category-title {
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  color: var(--text-accent);
+  margin-bottom: var(--space-3);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.shortcut-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.shortcut-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  transition: background var(--transition-fast);
+}
+
+.shortcut-item:hover {
+  background: var(--glass-bg-hover);
+}
+
+.shortcut-desc {
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+}
+
+.shortcut-keys {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.shortcut-key {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  height: 26px;
+  padding: 0 8px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border-hover);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  color: var(--text-primary);
+  font-weight: 500;
+  box-shadow: 0 2px 0 var(--glass-border);
+}
+
+.shortcut-plus {
+  font-size: var(--font-size-xs);
+  color: var(--text-tertiary);
+}
+
+/* ---------- Emoji Picker ---------- */
+.emoji-picker {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 0;
+  width: 320px;
+  max-height: 360px;
+  background: rgba(15, 15, 40, 0.97);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border-hover);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+  z-index: 200;
+  animation: fadeInUp 0.15s ease;
+}
+
+.emoji-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border-bottom: 1px solid var(--glass-border);
+}
+
+.emoji-search {
+  flex: 1;
+}
+
+.emoji-categories {
+  display: flex;
+  padding: var(--space-1) var(--space-2);
+  gap: 2px;
+  border-bottom: 1px solid var(--glass-border);
+  overflow-x: auto;
+}
+
+.emoji-cat-btn {
+  padding: var(--space-1);
+  font-size: 18px;
+  border-radius: var(--radius-sm);
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+.emoji-cat-btn:hover {
+  background: var(--glass-bg-hover);
+}
+
+.emoji-cat-btn.active {
+  background: rgba(99, 102, 241, 0.15);
+}
+
+.emoji-grid {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 2px;
+  padding: var(--space-2);
+  max-height: 240px;
+  overflow-y: auto;
+}
+
+.emoji-item {
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  border-radius: var(--radius-sm);
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  line-height: 1;
+}
+
+.emoji-item:hover {
+  background: var(--glass-bg-hover);
+  transform: scale(1.2);
+}

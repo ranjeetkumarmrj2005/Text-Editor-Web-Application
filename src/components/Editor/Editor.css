@@ -1,0 +1,380 @@
+/* ========================================================================
+   Editor Component Styles
+   ======================================================================== */
+
+.editor-container {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* ---------- Content Wrapper ---------- */
+.editor-content-wrapper {
+  flex: 1;
+  overflow-y: auto;
+  position: relative;
+}
+
+.editor-content {
+  height: 100%;
+}
+
+/* ---------- ProseMirror Core Styles ---------- */
+.prose-editor {
+  padding: 40px 56px;
+  min-height: 100%;
+  outline: none;
+  font-size: 16px;
+  line-height: 1.75;
+  color: var(--text-primary);
+  caret-color: var(--accent-primary);
+}
+
+.prose-editor:focus {
+  outline: none;
+}
+
+/* Placeholder */
+.prose-editor p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  float: left;
+  color: var(--text-tertiary);
+  pointer-events: none;
+  height: 0;
+  font-style: italic;
+}
+
+/* ---------- Typography ---------- */
+.prose-editor h1 {
+  font-size: 2.25em;
+  font-weight: 700;
+  line-height: 1.25;
+  margin: 1.2em 0 0.5em;
+  background: var(--accent-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.prose-editor h2 {
+  font-size: 1.75em;
+  font-weight: 600;
+  line-height: 1.3;
+  margin: 1em 0 0.4em;
+  color: var(--text-primary);
+}
+
+.prose-editor h3 {
+  font-size: 1.4em;
+  font-weight: 600;
+  line-height: 1.35;
+  margin: 0.9em 0 0.35em;
+  color: var(--text-primary);
+}
+
+.prose-editor h4 {
+  font-size: 1.15em;
+  font-weight: 600;
+  line-height: 1.4;
+  margin: 0.8em 0 0.3em;
+}
+
+.prose-editor h5 {
+  font-size: 1em;
+  font-weight: 600;
+  margin: 0.7em 0 0.25em;
+}
+
+.prose-editor h6 {
+  font-size: 0.9em;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-secondary);
+  margin: 0.7em 0 0.25em;
+}
+
+.prose-editor p {
+  margin: 0.6em 0;
+}
+
+/* ---------- Blockquote ---------- */
+.prose-editor blockquote {
+  border-left: 3px solid var(--accent-primary);
+  padding-left: 1.2em;
+  margin: 1em 0;
+  color: var(--text-secondary);
+  font-style: italic;
+  background: rgba(99, 102, 241, 0.04);
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  padding: 0.8em 1.2em;
+}
+
+/* ---------- Lists ---------- */
+.prose-editor ul,
+.prose-editor ol {
+  padding-left: 1.6em;
+  margin: 0.6em 0;
+}
+
+.prose-editor li {
+  margin: 0.25em 0;
+}
+
+.prose-editor li p {
+  margin: 0.15em 0;
+}
+
+/* Task list */
+.prose-editor ul[data-type="taskList"] {
+  list-style: none;
+  padding-left: 0;
+}
+
+.prose-editor ul[data-type="taskList"] li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 4px 0;
+}
+
+.prose-editor ul[data-type="taskList"] li > label {
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+.prose-editor ul[data-type="taskList"] li > label input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--glass-border-hover);
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  position: relative;
+  background: transparent;
+}
+
+.prose-editor ul[data-type="taskList"] li > label input[type="checkbox"]:checked {
+  background: var(--accent-gradient);
+  border-color: var(--accent-primary);
+}
+
+.prose-editor ul[data-type="taskList"] li > label input[type="checkbox"]:checked::after {
+  content: '✓';
+  position: absolute;
+  top: -1px;
+  left: 2px;
+  color: white;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.prose-editor ul[data-type="taskList"] li[data-checked="true"] > div > p {
+  text-decoration: line-through;
+  color: var(--text-tertiary);
+}
+
+/* ---------- Horizontal Rule ---------- */
+.prose-editor hr {
+  border: none;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--glass-border-hover), transparent);
+  margin: 2em 0;
+}
+
+/* ---------- Links ---------- */
+.prose-editor a {
+  color: var(--accent-tertiary);
+  text-decoration: underline;
+  text-decoration-color: rgba(167, 139, 250, 0.4);
+  text-underline-offset: 3px;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.prose-editor a:hover {
+  color: #c4b5fd;
+  text-decoration-color: #c4b5fd;
+}
+
+/* ---------- Code ---------- */
+.prose-editor code {
+  background: rgba(99, 102, 241, 0.12);
+  color: var(--accent-tertiary);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+}
+
+.prose-editor pre {
+  background: rgba(0, 0, 0, 0.4);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  padding: 1em 1.2em;
+  margin: 1em 0;
+  overflow-x: auto;
+  position: relative;
+}
+
+.prose-editor pre code {
+  background: none;
+  padding: 0;
+  color: #cdd6f4;
+  font-size: 0.875em;
+  line-height: 1.6;
+}
+
+/* Code block syntax highlighting (Catppuccin-inspired) */
+.prose-editor pre .hljs-keyword { color: #cba6f7; }
+.prose-editor pre .hljs-string { color: #a6e3a1; }
+.prose-editor pre .hljs-number { color: #fab387; }
+.prose-editor pre .hljs-built_in { color: #f38ba8; }
+.prose-editor pre .hljs-comment { color: #6c7086; font-style: italic; }
+.prose-editor pre .hljs-function { color: #89b4fa; }
+.prose-editor pre .hljs-title { color: #89b4fa; }
+.prose-editor pre .hljs-params { color: #f5c2e7; }
+.prose-editor pre .hljs-type { color: #f9e2af; }
+.prose-editor pre .hljs-attr { color: #89dceb; }
+.prose-editor pre .hljs-variable { color: #cdd6f4; }
+.prose-editor pre .hljs-operator { color: #89dceb; }
+.prose-editor pre .hljs-punctuation { color: #bac2de; }
+.prose-editor pre .hljs-meta { color: #f9e2af; }
+.prose-editor pre .hljs-tag { color: #89b4fa; }
+.prose-editor pre .hljs-name { color: #89b4fa; }
+.prose-editor pre .hljs-selector-class { color: #a6e3a1; }
+.prose-editor pre .hljs-selector-id { color: #fab387; }
+.prose-editor pre .hljs-property { color: #89dceb; }
+.prose-editor pre .hljs-regexp { color: #f38ba8; }
+.prose-editor pre .hljs-literal { color: #fab387; }
+
+/* ---------- Images ---------- */
+.prose-editor .editor-image {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius-lg);
+  margin: 1em 0;
+  cursor: pointer;
+  transition: box-shadow var(--transition-base);
+}
+
+.prose-editor .editor-image:hover {
+  box-shadow: var(--shadow-glow);
+}
+
+.prose-editor .ProseMirror-selectednode .editor-image,
+.prose-editor img.ProseMirror-selectednode {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 3px;
+  border-radius: var(--radius-lg);
+}
+
+/* ---------- Tables ---------- */
+.prose-editor table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 1em 0;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--glass-border);
+}
+
+.prose-editor th,
+.prose-editor td {
+  border: 1px solid var(--glass-border);
+  padding: 8px 12px;
+  min-width: 80px;
+  vertical-align: top;
+  position: relative;
+}
+
+.prose-editor th {
+  background: rgba(99, 102, 241, 0.08);
+  font-weight: 600;
+  text-align: left;
+}
+
+.prose-editor td {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.prose-editor .selectedCell {
+  background: rgba(99, 102, 241, 0.15) !important;
+}
+
+/* Table resize handle */
+.prose-editor .column-resize-handle {
+  position: absolute;
+  right: -2px;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: var(--accent-primary);
+  pointer-events: none;
+}
+
+.prose-editor .tableWrapper {
+  overflow-x: auto;
+  margin: 1em 0;
+}
+
+/* ---------- Dropcursor ---------- */
+.ProseMirror-dropcursor {
+  color: var(--accent-primary) !important;
+}
+
+/* ---------- Gap Cursor ---------- */
+.ProseMirror-gapcursor::after {
+  border-top-color: var(--accent-primary) !important;
+}
+
+/* ---------- Bubble Menu Wrapper ---------- */
+.bubble-menu-wrapper {
+  z-index: 100;
+}
+
+/* ---------- Selection ---------- */
+.prose-editor .ProseMirror-selectednode {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+/* Mark element */
+.prose-editor mark {
+  background-color: rgba(250, 204, 21, 0.35);
+  border-radius: 2px;
+  padding: 1px 2px;
+}
+
+/* Superscript and subscript */
+.prose-editor sup {
+  font-size: 0.75em;
+}
+
+.prose-editor sub {
+  font-size: 0.75em;
+}
+
+/* ---------- Focus Mode ---------- */
+.focus-mode .prose-editor > * {
+  opacity: 0.3;
+  transition: opacity 0.3s ease;
+}
+
+.focus-mode .prose-editor > .has-focus,
+.focus-mode .prose-editor > *:has(.has-focus) {
+  opacity: 1;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 768px) {
+  .prose-editor {
+    padding: 24px 20px;
+    font-size: 15px;
+  }
+}
